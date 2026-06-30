@@ -1,64 +1,103 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta name="color-scheme" content="light only">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Пицца как в Pizza Hut · ELVY Kitchen</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap');
+  html { background: #F6EEEC; color-scheme: light only; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', system-ui, sans-serif; background: #EAD3D0; color: #5E4744; max-width: 600px; margin: 0 auto; padding: 22px 18px 48px; -webkit-font-smoothing: antialiased; line-height: 1.5; }
-  header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #DFC4C0; margin-bottom: 22px; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #F6EEEC; color: #3a2c2a; max-width: 600px; margin: 0 auto; padding: 22px 18px 48px; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #E6CFCB; margin-bottom: 22px; }
   .brand { display: flex; align-items: baseline; gap: 8px; }
-  .brand-mark { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #5E4744; }
+  .brand-mark { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #3a2c2a; }
   .brand-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; color: #C2868A; }
   .tag { font-size: 11px; color: #9a7d79; letter-spacing: .3px; }
 
-  h1 { font-family: 'Playfair Display', serif; font-size: 29px; font-weight: 600; line-height: 1.08; margin-bottom: 10px; color: #5E4744; }
-  h1 i { font-style: italic; color: #C2868A; }
-  .desc { font-size: 14.5px; line-height: 1.6; color: #8a706c; margin-bottom: 22px; }
-  .angle { background: #F4E4E0; color: #6e5552; font-size: 13.5px; line-height: 1.5; padding: 13px 16px; border-radius: 12px; border: 1px solid #DFC4C0; border-left: 3px solid #C2868A; margin-bottom: 22px; }
-  .angle b { color: #C2868A; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 29px; font-weight: 600; line-height: 1.08; margin-bottom: 10px; color: #3a2c2a; }
+  h1 i { font-style: italic; color: #B26F73; }
+  .desc { font-size: 14.5px; line-height: 1.6; color: #5a4542; margin-bottom: 18px; }
+  .angle { background: #FBF1EE; color: #4a3835; font-size: 13.5px; line-height: 1.5; padding: 13px 16px; border-radius: 12px; border: 1px solid #ECD9D5; border-left: 3px solid #C2868A; margin-bottom: 20px; }
+  .angle b { color: #B26F73; }
+  .meta-line { display: flex; gap: 18px; font-size: 13px; color: #7a615d; margin-bottom: 22px; padding: 0 2px; }
+  .meta-line b { color: #3a2c2a; font-weight: 600; }
 
-  .servings { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #F2E2DF; border: 1px solid #DFC4C0; border-radius: 12px; margin-bottom: 24px; }
+  .servings { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #FBF4F2; border: 1px solid #ECD9D5; border-radius: 12px; margin-bottom: 24px; }
   .serv-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #9a7d79; }
   .stepper { display: flex; align-items: center; gap: 14px; }
-  .stepper button { width: 34px; height: 34px; font-size: 20px; cursor: pointer; background: #EAD3D0; border: 1px solid #DFC4C0; border-radius: 9px; color: #5E4744; }
+  .stepper button { width: 34px; height: 34px; font-size: 20px; cursor: pointer; background: #F3E7E4; border: 1px solid #ECD9D5; border-radius: 9px; color: #3a2c2a; }
   .stepper button:hover { border-color: #C2868A; color: #C2868A; }
-  .serv-num { font-family: 'Playfair Display', serif; font-size: 21px; min-width: 110px; text-align: center; color: #5E4744; }
+  .serv-num { font-family: 'Playfair Display', serif; font-size: 21px; min-width: 110px; text-align: center; color: #3a2c2a; }
 
-  .grp-title { font-family: 'Playfair Display', serif; font-size: 17px; color: #C2868A; margin: 22px 0 10px; }
-  .ing { border: 1px solid #DFC4C0; border-radius: 12px; overflow: hidden; }
-  .ing-row { display: flex; align-items: center; gap: 12px; padding: 12px 15px; background: #F2E2DF; cursor: pointer; user-select: none; }
-  .ing-row:nth-child(even) { background: #EAD3D0; }
-  .ing-row + .ing-row { border-top: 1px solid #DFC4C0; }
+  .section-h { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: #3a2c2a; margin: 6px 0 14px; }
+  .grp-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: #B26F73; margin: 20px 0 9px; }
+  .ing { border: 1px solid #ECD9D5; border-radius: 12px; overflow: hidden; }
+  .ing-row { display: flex; align-items: center; gap: 11px; padding: 12px 15px; background: #FBF4F2; cursor: pointer; user-select: none; }
+  .ing-row:nth-child(even) { background: #F3E7E4; }
+  .ing-row + .ing-row { border-top: 1px solid #ECD9D5; }
   .box { flex-shrink: 0; width: 21px; height: 21px; border: 1.6px solid #C2868A; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
   .box svg { width: 13px; height: 13px; opacity: 0; }
   .ing-row.done .box { background: #C2868A; }
   .ing-row.done .box svg { opacity: 1; }
-  .ing-name { flex: 1; font-size: 15px; color: #5E4744; }
-  .ing-amt { font-family: 'Playfair Display', serif; font-size: 15px; color: #C2868A; white-space: nowrap; }
+  .ic { flex-shrink: 0; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; color: #B26F73; }
+  .ing-name { flex: 1; font-size: 15px; color: #3a2c2a; }
+  .ing-amt { font-family: 'Playfair Display', serif; font-size: 15px; color: #B26F73; white-space: nowrap; }
   .ing-row.done .ing-name { text-decoration: line-through; color: #b39c98; }
-  .ing-row.done .ing-amt { color: #b39c98; }
+  .ing-row.done .ing-amt { color: #c2b0ac; }
 
-  .steps { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .steps { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 20px; }
   .step { display: flex; gap: 13px; }
-  .step-no { flex-shrink: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; background: #C2868A; color: #fff; border-radius: 50%; }
-  .step-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; margin-bottom: 4px; color: #5E4744; }
-  .step-txt { font-size: 14.5px; line-height: 1.55; color: #7a615d; }
-  .timer { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; padding: 7px 12px; background: #F2E2DF; border: 1px solid #DFC4C0; border-radius: 999px; }
-  .timer-clock { font-family: 'Playfair Display', serif; font-size: 15px; min-width: 46px; color: #5E4744; }
-  .timer.done .timer-clock { color: #9C8480; }
-  .tbtn { font-family: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; cursor: pointer; background: #C2868A; color: #fff; border: none; border-radius: 999px; padding: 4px 11px; }
-  .tbtn.ghost { background: transparent; color: #9a7d79; }
+  .step-no { flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; background: #C2868A; color: #fff; border-radius: 50%; }
+  .step-body { flex: 1; }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; margin-bottom: 5px; color: #3a2c2a; }
+  .step-txt { font-size: 14.5px; line-height: 1.6; color: #463532; }
+  .step-txt b { color: #B26F73; font-weight: 600; }
+  .step-checks { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+  .chk { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; user-select: none; }
+  .chk:hover { background: #FBF1EE; }
+  .chk-box { flex-shrink: 0; width: 19px; height: 19px; margin-top: 1px; border: 1.6px solid #C2868A; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .chk-box svg { width: 12px; height: 12px; opacity: 0; }
+  .chk.done .chk-box { background: #C2868A; }
+  .chk.done .chk-box svg { opacity: 1; }
+  .chk-txt { font-size: 14.5px; line-height: 1.5; color: #463532; }
+  .chk-txt b { color: #B26F73; font-weight: 600; }
+  .chk.done .chk-txt { color: #a89894; text-decoration: line-through; }
+  .chk.done .chk-txt b { color: #c2b0ac; }
+  .step-hint { display: flex; gap: 7px; margin-top: 8px; font-size: 13px; line-height: 1.5; color: #6e5450; background: #FBF1EE; border-radius: 9px; padding: 9px 11px; }
+  .step-hint svg { flex-shrink: 0; width: 16px; height: 16px; color: #C2868A; margin-top: 1px; }
+  .timer { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .ring { position: relative; width: 66px; height: 66px; flex-shrink: 0; }
+  .ring svg { transform: rotate(-90deg); display: block; }
+  .ring-track { stroke: #ECD9D5; }
+  .ring-prog { stroke: #C2868A; stroke-linecap: round; transition: stroke-dashoffset .95s linear; }
+  .ring.done .ring-prog { stroke: #9C8480; }
+  .ring-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 14px; color: #3a2c2a; }
+  .ring.done .ring-time { color: #9C8480; font-size: 12px; }
+  .timer-btns { display: flex; flex-direction: column; gap: 6px; }
+  .tbtn { font-family: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; cursor: pointer; background: #C2868A; color: #fff; border: none; border-radius: 999px; padding: 6px 16px; }
+  .tbtn.ghost { background: transparent; color: #9a7d79; border: 1px solid #ECD9D5; }
 
-  .tips { margin-top: 30px; padding: 18px; background: #F4E4E0; border: 1px solid #DFC4C0; border-radius: 14px; color: #6e5552; }
-  .tips-head { font-family: 'Playfair Display', serif; font-size: 17px; color: #C2868A; margin-bottom: 11px; }
+  .ask { margin-top: 30px; padding: 18px; background: #FBF4F2; border: 1px solid #ECD9D5; border-radius: 14px; }
+  .ask-head { font-family: 'Playfair Display', serif; font-size: 18px; color: #3a2c2a; margin-bottom: 4px; }
+  .ask-sub { font-size: 13px; color: #7a615d; margin-bottom: 12px; }
+  .ask-input { width: 100%; min-height: 64px; resize: vertical; padding: 12px 14px; font-family: 'Inter', sans-serif; font-size: 14px; color: #3a2c2a; background: #fff; border: 1px solid #ECD9D5; border-radius: 10px; outline: none; }
+  .ask-input:focus { border-color: #C2868A; }
+  .ask-input::placeholder { color: #b3998f; }
+  .ask-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; background: #C2868A; color: #fff; border: none; border-radius: 999px; padding: 11px 20px; }
+  .ask-btn:hover { background: #b2767a; }
+  .ask-btn:disabled { opacity: .5; cursor: default; }
+  .ask-answer { margin-top: 14px; font-size: 14px; line-height: 1.6; color: #3a2c2a; background: #FBF1EE; border: 1px solid #ECD9D5; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; display: none; }
+  .ask-answer.show { display: block; }
+
+  .tips { margin-top: 30px; padding: 18px; background: #FBF1EE; border: 1px solid #ECD9D5; border-radius: 14px; color: #4a3835; }
+  .tips-head { font-family: 'Playfair Display', serif; font-size: 17px; color: #B26F73; margin-bottom: 11px; }
   .tips ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
   .tips li { font-size: 13.5px; line-height: 1.5; padding-left: 14px; position: relative; }
   .tips li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #C2868A; }
 
-  footer { text-align: center; margin-top: 38px; padding-top: 18px; border-top: 1px solid #DFC4C0; font-size: 12px; color: #9a7d79; letter-spacing: .5px; }
+  footer { text-align: center; margin-top: 38px; padding-top: 18px; border-top: 1px solid #E6CFCB; font-size: 12px; color: #9a7d79; letter-spacing: .5px; }
   footer a { color: #C2868A; text-decoration: none; }
 </style>
 </head>
@@ -69,8 +108,9 @@
   </header>
 
   <h1>Пицца как в <i>Pizza Hut</i></h1>
-  <p class="desc">Pan Pizza: пышное тесто, хрустящее жареное дно и секретная «волшебная пыль» сверху.</p>
+  <p class="desc">Pan Pizza: пышное тесто, хрустящее жареное дно и секретная «волшебная пыль» сверху. Шаг за шагом — приготовит даже новичок.</p>
   <div class="angle">Я перебрала версии с форумов и собрала ту, что <b>бывшие сотрудники признают «той самой»</b> — с их трюком: масло в форме для жареного дна и пармезановая «пыль» на горячий край.</div>
+  <div class="meta-line"><span>⏱ Активно: <b>30 мин</b></span><span>🕒 Всего: <b>5 часов</b></span><span>🔥 Сложность: <b>лёгкая</b></span></div>
 
   <div class="servings">
     <span class="serv-label">Порции</span>
@@ -81,17 +121,28 @@
     </div>
   </div>
 
+  <div class="section-h">Что нужно купить</div>
   <div id="groups"></div>
+
+  <div class="section-h" style="margin-top:32px;">Как готовить</div>
   <ol class="steps" id="steps"></ol>
 
   <div class="tips">
-    <div class="tips-head">Секреты</div>
+    <div class="tips-head">Секреты вкуса</div>
     <ul>
-      <li>Только хлебная мука и отдых теста дают правильную пышную текстуру.</li>
-      <li>Масло в форме = жареное хрустящее дно, как в оригинале.</li>
+      <li>Только <b>хлебная мука</b> (не обычная) и долгий отдых теста дают правильную пышную текстуру.</li>
+      <li>Масло прямо в форме = жареное хрустящее дно, как в оригинале.</li>
       <li>«Волшебная пыль» из пармезана на горячий край — тот самый узнаваемый вкус.</li>
-      <li>Тесто можно подержать ночь в холодильнике — вкус станет богаче.</li>
+      <li>Нет хлебной муки? Подойдёт обычная, но тесто будет чуть менее пышным.</li>
     </ul>
+  </div>
+
+  <div class="ask">
+    <div class="ask-head">Не получается? Спроси</div>
+    <div class="ask-sub">Задай любой вопрос по рецепту — помощник подскажет.</div>
+    <textarea class="ask-input" id="askInput" placeholder="Например: чем заменить сухое молоко? почему тесто не поднялось?"></textarea>
+    <button class="ask-btn" id="askBtn">Спросить</button>
+    <div class="ask-answer" id="askAnswer"></div>
   </div>
 
   <footer>ELVY Kitchen · <a href="https://elvylife.com">elvylife.com</a></footer>
@@ -99,43 +150,116 @@
 <script>
 let servings = 1;
 
+// иконки ингредиентов
+const I = {
+  flour: '<svg viewBox="0 0 24 24" fill="none"><path d="M7 8h10l-1 11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1L7 8Z" stroke="currentColor" stroke-width="1.4"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.4"/><path d="M10 12h4M10 15h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 4c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  grains: '<svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="9" r="1.3" fill="currentColor"/><circle cx="13" cy="8" r="1.3" fill="currentColor"/><circle cx="11" cy="13" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="currentColor"/></svg>',
+  milk: '<svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6v3l1 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l1-3V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 11h8" stroke="currentColor" stroke-width="1.2"/></svg>',
+  oil: '<svg viewBox="0 0 24 24" fill="none"><path d="M10 4h4v3l3 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9l3-3V4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  tomato: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M9 7c1-1.5 5-1.5 6 0M12 7.5V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  herb: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-6 3-10 8-11-1 7-4 10-8 11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 20c0-4-2-7-6-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  cheese: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12 14 6l6 4v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></svg>',
+  meat: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="11" r="1" fill="currentColor"/><circle cx="11" cy="14" r="1" fill="currentColor"/></svg>',
+  butter: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 10h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7Z" stroke="currentColor" stroke-width="1.4"/><path d="M7 10 9 7h8l-2 3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+};
+
 const GROUPS = [
   { name: "Тесто", items: [
-    { n: "Хлебная мука", a: 450, u: "г", per: 1 },
-    { n: "Тёплая вода (40°C)", a: 300, u: "мл", per: 1 },
-    { n: "Сухие дрожжи", a: 7, u: "г", per: 1 },
-    { n: "Сахар", a: 12, u: "г", per: 1 },
-    { n: "Сухое молоко", a: 15, u: "г", per: 1 },
-    { n: "Соль", a: 5, u: "г", per: 1 },
-    { n: "Растительное масло (в тесто)", a: 30, u: "мл", per: 1 },
-    { n: "Масло для формы", a: 45, u: "мл", per: 1 },
+    { n: "Хлебная мука", a: 450, u: "г", per: 1, ic: "flour" },
+    { n: "Тёплая вода", a: 300, u: "мл", per: 1, ic: "drop" },
+    { n: "Сухие дрожжи", a: 7, u: "г", per: 1, ic: "grains" },
+    { n: "Сахар", a: 12, u: "г", per: 1, ic: "grains" },
+    { n: "Сухое молоко", a: 15, u: "г", per: 1, ic: "milk" },
+    { n: "Соль", a: 5, u: "г", per: 1, ic: "grains" },
+    { n: "Растительное масло (в тесто)", a: 30, u: "мл", per: 1, ic: "oil" },
+    { n: "Растительное масло (в форму)", a: 45, u: "мл", per: 1, ic: "oil" },
   ]},
   { name: "Соус", items: [
-    { n: "Томатный соус", a: 225, u: "г", per: 1 },
-    { n: "Орегано", a: 1, u: "ч.л", per: 1 },
-    { n: "Базилик", a: 1, u: "ч.л", per: 1 },
-    { n: "Майоран", a: 0.5, u: "ч.л", per: 1 },
-    { n: "Чеснок сушёный", a: 0.5, u: "ч.л", per: 1 },
+    { n: "Томатный соус", a: 225, u: "г", per: 1, ic: "tomato" },
+    { n: "Орегано", a: 1, u: "ч.л", per: 1, ic: "herb" },
+    { n: "Базилик", a: 1, u: "ч.л", per: 1, ic: "herb" },
+    { n: "Майоран", a: 0.5, u: "ч.л", per: 1, ic: "herb" },
+    { n: "Чеснок сушёный", a: 0.5, u: "ч.л", per: 1, ic: "herb" },
   ]},
-  { name: "Волшебная пыль", items: [
-    { n: "Тёртый пармезан", a: 2, u: "ст.л", per: 1 },
-    { n: "Паприка + орегано", a: 0, u: "по щепотке", per: 1 },
+  { name: "Начинка", items: [
+    { n: "Моцарелла (тёртая)", a: 200, u: "г", per: 1, ic: "cheese" },
+    { n: "Пепперони", a: 100, u: "г", per: 1, ic: "meat" },
   ]},
-  { name: "Сверху", items: [
-    { n: "Моцарелла", a: 200, u: "г", per: 1 },
-    { n: "Пепперони", a: 100, u: "г", per: 1 },
-    { n: "Сливочное масло (для края)", a: 20, u: "г", per: 1 },
+  { name: "Волшебная пыль и финал", items: [
+    { n: "Тёртый пармезан", a: 2, u: "ст.л", per: 1, ic: "cheese" },
+    { n: "Паприка + орегано", a: 0, u: "по щепотке", per: 1, ic: "herb" },
+    { n: "Сливочное масло (на край)", a: 20, u: "г", per: 1, ic: "butter" },
   ]},
 ];
 
 const STEPS = [
-  { t: "Опара", d: "Дрожжи, сахар и сухое молоко раствори в тёплой воде. Дай постоять до пенки.", timer: 600 },
-  { t: "Замес", d: "Влей масло, добавь муку и соль. Вымеси 10 минут. Тесто липкое — муку не добавляй.", timer: 600 },
-  { t: "Отдых теста", d: "Накрой и оставь минимум на 4 часа при комнатной температуре (лучше ночь в холодильнике — вкус богаче).", timer: 0 },
-  { t: "Форма", d: "Налей масло в форму — это даст жареное хрустящее дно. Распредели тесто руками до краёв. Накрой и дай подняться в тепле.", timer: 2700 },
-  { t: "Сборка", d: "Намажь соус, оставив край. Выложи моцареллу и пепперони.", timer: 0 },
-  { t: "Выпечка", d: "Пеки при 260°C на нижнем уровне (лучше на камне) до золотистой корочки.", timer: 780 },
-  { t: "Финал", d: "Сразу как достанешь — смажь край сливочным маслом и посыпь «волшебной пылью». Это и есть тот самый вкус.", timer: 0 },
+  { t: "Будим дрожжи",
+    intro: "Дрожжам нужно «проснуться» в тёплой воде, прежде чем замешивать тесто.",
+    do: [
+      "Налей <b>300 мл</b> тёплой воды (как тёплая ванна, ~40°C, не горячая)",
+      "Добавь сухие дрожжи <b>7 г</b>",
+      "Добавь сахар <b>12 г</b> и сухое молоко <b>15 г</b>",
+      "Размешай и оставь на 10 минут"
+    ],
+    hint: "Готово, когда сверху появилась пышная пенная шапочка — значит дрожжи живые.",
+    timer: 600 },
+  { t: "Замешиваем тесто",
+    intro: "Теперь делаем само тесто. Оно должно получиться мягким и липким.",
+    do: [
+      "Влей растительное масло <b>30 мл</b>",
+      "Всыпь хлебную муку <b>450 г</b>",
+      "Добавь соль <b>5 г</b>",
+      "Вымешивай руками или миксером 10 минут до гладкости"
+    ],
+    hint: "Тесто будет липким и мягким — так и нужно. Не добавляй муку, иначе пицца станет жёсткой.",
+    timer: 600 },
+  { t: "Даём тесту отдохнуть",
+    intro: "За время отдыха тесто поднимется и станет ароматным.",
+    do: [
+      "Накрой миску плёнкой или полотенцем",
+      "Оставь минимум на <b>4 часа</b> при комнатной температуре",
+      "Лучше — убери на ночь в холодильник, вкус будет богаче"
+    ],
+    hint: "Тесто должно увеличиться примерно вдвое. Можно сделать заранее, с вечера.",
+    timer: 0 },
+  { t: "Готовим форму",
+    intro: "Масло в форме — главный секрет хрустящего жареного дна.",
+    do: [
+      "Налей в форму или сковороду растительное масло <b>45 мл</b>",
+      "Выложи тесто и распредели пальцами до самых краёв",
+      "Накрой и дай подняться в тепле 45 минут"
+    ],
+    hint: "Подойдёт чугунная сковорода или форма для торта с высокими бортами.",
+    timer: 2700 },
+  { t: "Соус и начинка",
+    intro: "Собираем пиццу. Соус смешиваем сами — так вкуснее.",
+    do: [
+      "Смешай томатный соус <b>225 г</b> с орегано <b>1 ч.л</b>, базиликом <b>1 ч.л</b>, майораном <b>½ ч.л</b> и сушёным чесноком <b>½ ч.л</b>",
+      "Намажь соус на тесто, оставив край свободным (~2 см)",
+      "Выложи тёртую моцареллу <b>200 г</b>",
+      "Разложи пепперони <b>100 г</b>"
+    ],
+    hint: "Свободный край без соуса нужен, чтобы получилась румяная пышная корочка.",
+    timer: 0 },
+  { t: "Выпекаем",
+    intro: "Печём на сильном жару, чтобы дно зажарилось, а сыр расплавился.",
+    do: [
+      "Разогрей духовку до <b>260°C</b>",
+      "Поставь форму на нижний уровень",
+      "Пеки 12–15 минут"
+    ],
+    hint: "Готово, когда сыр расплавился и зазолотился, а края стали румяными.",
+    timer: 780 },
+  { t: "Волшебная пыль и подача",
+    intro: "Финальный штрих, ради которого всё и затевалось.",
+    do: [
+      "Сразу смажь горячий край кусочком сливочного масла <b>20 г</b>",
+      "Посыпь «волшебной пылью»: тёртый пармезан <b>2 ст.л</b> + паприка и орегано по щепотке",
+      "Подавай горячей!"
+    ],
+    hint: "Это и есть тот самый узнаваемый вкус Pizza Hut.",
+    timer: 0 },
 ];
 
 function fmtAmount(n){ const r=Math.round(n*10)/10; return Number.isInteger(r)?String(r):String(r).replace(".",","); }
@@ -151,6 +275,7 @@ function renderGroups(){
       const row = document.createElement("div"); row.className = "ing-row";
       const amt = it.a > 0 ? fmtAmount(it.a * (servings/it.per)) + " " + it.u : it.u;
       row.innerHTML = '<span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+                      '<span class="ic">'+(I[it.ic]||"")+'</span>' +
                       '<span class="ing-name">'+it.n+'</span><span class="ing-amt">'+amt+'</span>';
       row.addEventListener("click", () => row.classList.toggle("done"));
       box.appendChild(row);
@@ -159,29 +284,54 @@ function renderGroups(){
   });
 }
 
+const bulbIcon = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.6.6-1 1.3-1 2.1V16H9v-.4c0-.8-.4-1.5-1-2.1A6 6 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
 function renderSteps(){
   const ol = document.getElementById("steps");
   STEPS.forEach((s, i) => {
     const li = document.createElement("li"); li.className = "step";
-    li.innerHTML = '<span class="step-no">'+(i+1)+'</span><div><div class="step-title">'+s.t+'</div><div class="step-txt">'+s.d+'</div></div>';
+    let inner = '<span class="step-no">'+(i+1)+'</span><div class="step-body"><div class="step-title">'+s.t+'</div>';
+    if (s.intro) inner += '<div class="step-txt">'+s.intro+'</div>';
+    if (s.do && s.do.length) {
+      inner += '<ul class="step-checks">';
+      s.do.forEach(function(item){
+        inner += '<li class="chk"><span class="chk-box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="chk-txt">'+item+'</span></li>';
+      });
+      inner += '</ul>';
+    }
+    if (s.hint) inner += '<div class="step-hint">'+bulbIcon+'<span>'+s.hint+'</span></div>';
+    inner += '</div>';
+    li.innerHTML = inner;
+    li.querySelectorAll(".chk").forEach(function(c){ c.addEventListener("click", function(){ c.classList.toggle("done"); }); });
     if (s.timer > 0) {
-      const body = li.querySelector("div");
+      const body = li.querySelector(".step-body");
+      const total = s.timer;
+      const R = 28, CF = 2 * Math.PI * R;
       const tm = document.createElement("div"); tm.className = "timer";
-      tm.innerHTML = '<span class="timer-clock">'+fmtClock(s.timer)+'</span>';
-      let left = s.timer, run = false, iv = null;
-      const clock = tm.querySelector(".timer-clock");
+      const ring = document.createElement("div"); ring.className = "ring";
+      ring.innerHTML = '<svg width="66" height="66">' +
+        '<circle class="ring-track" cx="33" cy="33" r="'+R+'" fill="none" stroke-width="5"/>' +
+        '<circle class="ring-prog" cx="33" cy="33" r="'+R+'" fill="none" stroke-width="5" stroke-dasharray="'+CF+'" stroke-dashoffset="'+CF+'"/>' +
+        '</svg><div class="ring-time">'+fmtClock(total)+'</div>';
+      const prog = ring.querySelector(".ring-prog");
+      const timeEl = ring.querySelector(".ring-time");
+      const btns = document.createElement("div"); btns.className = "timer-btns";
       const start = document.createElement("button"); start.className = "tbtn"; start.textContent = "старт";
       const reset = document.createElement("button"); reset.className = "tbtn ghost"; reset.textContent = "сброс"; reset.style.display = "none";
+      btns.appendChild(start); btns.appendChild(reset);
+      tm.appendChild(ring); tm.appendChild(btns);
+      let left = total, run = false, iv = null;
+      function draw(){ const p = (total - left) / total; prog.setAttribute("stroke-dashoffset", CF * (1 - p)); }
       start.onclick = () => {
         if (run) { clearInterval(iv); run = false; start.textContent = "старт"; return; }
-        run = true; start.textContent = "пауза"; reset.style.display = "inline-block";
+        run = true; start.textContent = "пауза"; reset.style.display = "block";
         iv = setInterval(() => {
-          left--; clock.textContent = left <= 0 ? "готово" : fmtClock(left);
-          if (left <= 0){ clearInterval(iv); run=false; tm.classList.add("done"); start.style.display="none"; }
+          left--; timeEl.textContent = left <= 0 ? "готово" : fmtClock(left); draw();
+          if (left <= 0){ clearInterval(iv); run = false; ring.classList.add("done"); start.style.display = "none"; }
         }, 1000);
       };
-      reset.onclick = () => { clearInterval(iv); run=false; left=s.timer; clock.textContent=fmtClock(left); tm.classList.remove("done"); start.style.display="inline-block"; start.textContent="старт"; reset.style.display="none"; };
-      tm.appendChild(start); tm.appendChild(reset); body.appendChild(tm);
+      reset.onclick = () => { clearInterval(iv); run = false; left = total; timeEl.textContent = fmtClock(total); draw(); ring.classList.remove("done"); start.style.display = "block"; start.textContent = "старт"; reset.style.display = "none"; };
+      body.appendChild(tm);
     }
     ol.appendChild(li);
   });
@@ -196,6 +346,41 @@ function changeServ(d){
 
 renderGroups();
 renderSteps();
+
+// --- помощник по рецепту ---
+const askInput = document.getElementById("askInput");
+const askBtn = document.getElementById("askBtn");
+const askAnswer = document.getElementById("askAnswer");
+// Мостик к Claude через бэкенд (Make.com webhook). Пусто = пробуем напрямую (работает в превью).
+const ASK_WEBHOOK = "";
+
+async function askQuestion(){
+  const q = askInput.value.trim();
+  if (!q) return;
+  askBtn.disabled = true; askBtn.textContent = "Думаю...";
+  askAnswer.classList.add("show"); askAnswer.textContent = "Минутку...";
+  const sys = "Ты — добрый помощник-повар ELVY Kitchen. Кратко, тепло и понятно помогай новичку приготовить пиццу Pizza Hut по рецепту: пышное тесто на хлебной муке, масло в форме для жареного дна, выпечка при 260C, в конце край смазать сливочным маслом и посыпать пармезаном. Отвечай по-русски, без воды, 2-4 предложения.";
+  try {
+    let answer = "";
+    if (ASK_WEBHOOK) {
+      const r = await fetch(ASK_WEBHOOK, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ question: q }) });
+      answer = (await r.text());
+    } else {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:1000, system: sys, messages:[{role:"user", content:q}] })
+      });
+      const d = await r.json();
+      answer = (d.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+    }
+    askAnswer.textContent = answer || "Не получилось ответить, попробуй переформулировать.";
+  } catch(e) {
+    askAnswer.textContent = "Помощник подключается через бота — здесь он пока недоступен. Скоро заработает!";
+  }
+  askBtn.disabled = false; askBtn.textContent = "Спросить";
+}
+askBtn.addEventListener("click", askQuestion);
+
 </script>
 </body>
 </html>
